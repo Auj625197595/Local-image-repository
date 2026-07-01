@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline';" />
+  <title>图床备份客户端</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <h1>图床备份客户端</h1>
+
+  <section class="card">
+    <h2>① 服务端设置</h2>
+    <label>API 地址
+      <input id="apiBase" type="text" placeholder="https://img.example.com" />
+    </label>
+    <label>API Token
+      <input id="token" type="password" placeholder="X-Api-Token" />
+    </label>
+    <label>备份根目录（与服务器路径保持一致）
+      <div class="row">
+        <input id="backupRoot" type="text" placeholder="如 E:\ImageBedBackup" readonly />
+        <button id="pickDir">选择…</button>
+      </div>
+    </label>
+    <label class="inline">
+      切掉的首字节数 <input id="prefix" type="number" min="0" max="8" value="1" />
+    </label>
+    <div class="actions">
+      <button id="save" class="primary">保存设置</button>
+      <span id="saveHint" class="hint"></span>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>② 自动备份</h2>
+    <p class="muted">从服务器拉取「待备份(PENDING_BACKUP)」列表，按完全一致的路径下载到所选目录，校验 hash 后标记已备份。</p>
+    <div class="actions">
+      <button id="runBackup" class="primary">开始备份</button>
+    </div>
+    <pre id="backupLog" class="log"></pre>
+  </section>
+
+  <section class="card">
+    <h2>③ 一键回传</h2>
+    <p class="muted">从本地备份选择文件上传回服务器（原样字节直传，服务端直接落盘 + 刷新 CDN）。</p>
+    <div class="row">
+      <input id="restoreAbs" type="text" placeholder="本地文件路径" readonly />
+      <button id="pickFile">选择文件…</button>
+      <button id="runRestore" class="primary">回传</button>
+    </div>
+    <div class="muted">对应 rel_path：<code id="restoreRel">(选择文件后自动推算)</code></div>
+    <pre id="restoreLog" class="log"></pre>
+  </section>
+
+  <section class="card">
+    <h2>④ 图片预览（拖拽查看）</h2>
+    <p class="muted">把本地备份的图片（裂开的原样文件）拖进来，客户端会在内存里切掉首字节后显示，文件本身不会被修改。</p>
+    <div id="dropzone" class="dropzone">
+      <span class="dropzone-hint">将图片拖拽到此处预览…</span>
+    </div>
+    <div id="preview" class="preview"></div>
+  </section>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

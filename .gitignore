@@ -1,0 +1,10 @@
+/.idea
+/.vscode
+/vendor
+*.log
+.env
+/storage
+/runtime
+/public/storage
+/electron/node_modules
+electron/node_modules

@@ -1,0 +1,55 @@
+* { box-sizing: border-box; }
+body {
+  font-family: "Microsoft YaHei", "Segoe UI", sans-serif;
+  margin: 0; padding: 20px;
+  background: #f5f6f8; color: #222;
+}
+h1 { font-size: 20px; margin: 0 0 16px; }
+h2 { font-size: 15px; margin: 0 0 12px; }
+.card {
+  background: #fff; border: 1px solid #e6e8eb; border-radius: 8px;
+  padding: 16px; margin-bottom: 16px;
+}
+label { display: block; margin-bottom: 10px; font-size: 13px; color: #444; }
+label.inline { display: inline-block; }
+input[type=text], input[type=password], input[type=number] {
+  width: 100%; padding: 7px 9px; margin-top: 4px;
+  border: 1px solid #d0d4d9; border-radius: 5px; font-size: 13px;
+}
+.row { display: flex; gap: 8px; align-items: center; }
+.row input { margin-top: 0; }
+button {
+  padding: 7px 14px; border: 1px solid #d0d4d9; background: #fff;
+  border-radius: 5px; cursor: pointer; font-size: 13px;
+}
+button:hover { background: #f0f2f5; }
+button.primary { background: #2e7cf6; color: #fff; border-color: #2e7cf6; }
+button.primary:hover { background: #1c6be0; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+.actions { margin-top: 6px; display: flex; align-items: center; gap: 10px; }
+.hint { font-size: 12px; color: #2e7cf6; }
+.muted { color: #888; font-size: 12px; }
+.log {
+  background: #1e1e1e; color: #ddd; border-radius: 6px;
+  padding: 10px; min-height: 60px; max-height: 220px; overflow: auto;
+  font-size: 12px; line-height: 1.5; white-space: pre-wrap;
+}
+code { background: #eef1f4; padding: 1px 5px; border-radius: 3px; }
+
+.dropzone {
+  border: 2px dashed #c4c9d0; border-radius: 8px; padding: 28px;
+  text-align: center; color: #9aa0a6; font-size: 13px;
+  transition: background .15s, border-color .15s, color .15s;
+}
+.dropzone.drag { background: #eef4ff; border-color: #2e7cf6; color: #2e7cf6; }
+.preview { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 12px; }
+.preview:empty { display: none; }
+.preview .item { width: 220px; }
+.preview img {
+  width: 220px; height: 220px; object-fit: contain;
+  border: 1px solid #e6e8eb; border-radius: 6px; background: #fff; display: block;
+}
+.preview .cap {
+  font-size: 11px; color: #888; margin-top: 4px;
+  word-break: break-all; line-height: 1.4;
+}

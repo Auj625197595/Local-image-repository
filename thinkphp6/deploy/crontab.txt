@@ -1,0 +1,14 @@
+# 图床定时任务（crontab 示例）
+# 路径按实际部署替换：cd 到项目目录执行 php think ...
+
+# 假设项目目录
+# IB=/var/www/imagebed
+
+# 每天 03:00 提醒到达阈值但尚未备份的文件（发邮件，不改状态）
+0  3 * * * cd /var/www/imagebed && php think imagebed:notify-unbacked >> runtime/log/cron.log 2>&1
+
+# 每天 04:00 清理已备份且超宽限期的文件 + purge CDN
+0  4 * * * cd /var/www/imagebed && php think imagebed:cleanup      >> runtime/log/cron.log 2>&1
+
+# 可选：每小时拉取 CDN 日志回填访问统计（需配合 CDN 日志下载 + 适配 parseLine）
+# 7 * * * * cd /var/www/imagebed && php think imagebed:cdn-backfill --log=runtime/cdn-$(date +\%Y\%m\%d).log >> runtime/log/cron.log 2>&1
